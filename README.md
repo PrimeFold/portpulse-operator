@@ -1,4 +1,4 @@
-# portpulse-operator
+# Portpulse-operator
 
 Kubernetes Operator built with Kubebuilder (`controller-runtime`) to manage [`PortPulse`](https://github.com/PrimeFold/portpulse) edge API gateway deployments declaratively via a `PortPulseGateway` CRD (`gateway.primefold.dev/v1alpha1`).
 
