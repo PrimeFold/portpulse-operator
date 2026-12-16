@@ -52,7 +52,7 @@ var _ = Describe("PortPulseGateway Webhook", func() {
 
 		It("Should apply defaults when fields are empty : ", func() {
 			Expect(defaulter.Default(ctx, obj)).To(Succeed())
-			Expect(obj.Spec.Image).To(Equal("nginx:alpine"))
+			Expect(obj.Spec.Image).To(Equal("portpulse:v1"))
 			Expect(obj.Spec.Port).To(Equal(int32(8080)))
 			Expect(obj.Spec.Replicas).To(Equal(int32(1)))
 		})

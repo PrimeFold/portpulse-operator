@@ -40,7 +40,7 @@ spec:
             description: spec defines the desired state of PortPulseGateway
             properties:
               image:
-                default: nginx:alpine
+                default: portpulse:v1
                 type: string
               port:
                 default: 8080

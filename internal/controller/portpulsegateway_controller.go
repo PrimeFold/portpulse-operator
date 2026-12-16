@@ -141,10 +141,15 @@ func (r *PortPulseGatewayReconciler) Reconcile(ctx context.Context, req ctrl.Req
 		deployment.Spec.Selector = &metav1.LabelSelector{MatchLabels: labels}
 		deployment.Spec.Template.Labels = labels
 		deployment.Spec.Template.Spec.Containers = []corev1.Container{{
-			Name:  "portpulse",
-			Image: gw.Spec.Image,
-			Ports: []corev1.ContainerPort{{ContainerPort: gw.Spec.Port}},
-			Env:   []corev1.EnvVar{{Name: "PORTPULSE_RATE_LIMIT_RPS", Value: strconv.Itoa(int(gw.Spec.RateLimitRPS))}},
+			Name:            "portpulse",
+			Image:           gw.Spec.Image,
+			ImagePullPolicy: corev1.PullIfNotPresent,
+			Ports:           []corev1.ContainerPort{{ContainerPort: gw.Spec.Port}},
+			Env: []corev1.EnvVar{
+				{Name: "PORTPULSE_RATE_LIMIT_RPS", Value: strconv.Itoa(int(gw.Spec.RateLimitRPS))},
+				{Name: "PORTPULSE_PORT", Value: strconv.Itoa(int(gw.Spec.Port))},
+				{Name: "PORTPULSE_UPSTREAM_URL", Value: "http://web.default.svc.cluster.local:80"},
+			},
 		}}
 		return ctrl.SetControllerReference(&gw, &deployment, r.Scheme)
 

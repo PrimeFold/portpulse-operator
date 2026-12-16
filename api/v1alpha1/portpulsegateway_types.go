@@ -46,7 +46,7 @@ type PortPulseGatewaySpec struct {
 	// +kubebuilder:validation:Minimum=1
 	RateLimitRPS int32 `json:"rateLimitRPS"`
 
-	// +kubebuilder:default="nginx:alpine"
+	// +kubebuilder:default="portpulse:v1"
 	Image string `json:"image,omitempty"`
 }
 

@@ -59,7 +59,7 @@ func (d *PortPulseGatewayDefaulter) Default(_ context.Context, obj *gatewayv1alp
 	// TODO(user): fill in your defaulting logic.
 	portpulsegatewaylog.Info("Defaulting for PortPulseGateway", "name", obj.GetName())
 	if obj.Spec.Image == "" {
-		obj.Spec.Image = "nginx:alpine"
+		obj.Spec.Image = "portpulse:v1"
 	}
 	if obj.Spec.Port == 0 {
 		obj.Spec.Port = 8080
