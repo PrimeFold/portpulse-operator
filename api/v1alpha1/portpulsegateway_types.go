@@ -33,6 +33,9 @@ type PortPulseGatewaySpec struct {
 
 	// foo is an example field of PortPulseGateway. Edit portpulsegateway_types.go to remove/update
 
+	// +kubebuilder:default="http://web.default.svc.cluster.local:80"
+	UpstreamURL string `json:"upstreamURL,omitempty"`
+
 	// +kubebuilder:validation:Minimum=1
 	// +kubebuilder:validation:Maximum=10
 	// +kubebuilder:default=1

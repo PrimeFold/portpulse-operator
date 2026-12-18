@@ -50,7 +50,7 @@ func init() {
 	utilruntime.Must(clientgoscheme.AddToScheme(scheme))
 
 	utilruntime.Must(gatewayv1alpha1.AddToScheme(scheme))
-	// +kubebuilder:scaffold:scheme
+	// +kubebuilder:scaffold:schem
 }
 
 // nolint:gocyclo

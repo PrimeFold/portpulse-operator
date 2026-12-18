@@ -20,6 +20,7 @@ import (
 	"context"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/util/validation/field"
+	"net/url"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
@@ -66,6 +67,9 @@ func (d *PortPulseGatewayDefaulter) Default(_ context.Context, obj *gatewayv1alp
 	}
 	if obj.Spec.Replicas == 0 {
 		obj.Spec.Replicas = 1
+	}
+	if obj.Spec.UpstreamURL == "" {
+		obj.Spec.UpstreamURL = "http://web.default.svc.cluster.local:80"
 	}
 
 	return nil
@@ -122,6 +126,13 @@ func validateSpec(obj *gatewayv1alpha1.PortPulseGateway) field.ErrorList {
 			"rateLimitRPS must be at least 10 * replicas",
 		))
 	}
+
+	u, err := url.Parse(obj.Spec.UpstreamURL)
+
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		allErrs = append(allErrs, field.Invalid(field.NewPath("spec", "upstreamURL"), obj.Spec.UpstreamURL, "must be a valid"))
+	}
+
 	return allErrs
 }
 

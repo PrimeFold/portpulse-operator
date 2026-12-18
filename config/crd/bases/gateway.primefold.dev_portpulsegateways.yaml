@@ -58,6 +58,9 @@ spec:
                 maximum: 10
                 minimum: 1
                 type: integer
+              upstreamURL:
+                default: http://web.default.svc.cluster.local:80
+                type: string
             required:
             - rateLimitRPS
             type: object

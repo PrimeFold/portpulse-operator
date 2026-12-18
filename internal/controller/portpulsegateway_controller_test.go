@@ -63,6 +63,7 @@ var _ = Describe("PortPulseGateway Controller", func() {
 						Port:         8080,
 						RateLimitRPS: 100,
 						Image:        "nginx:alpine",
+						UpstreamURL:  "http://backend.default.svc.cluster.local:9000",
 					},
 					// TODO(user): Specify other spec details if needed.
 				}
@@ -105,6 +106,11 @@ var _ = Describe("PortPulseGateway Controller", func() {
 			var deploy appsv1.Deployment
 			Expect(k8sClient.Get(ctx, typeNamespacedName, &deploy)).To(Succeed())
 			Expect(*deploy.Spec.Replicas).To(Equal(int32(2)))
+
+			Expect(deploy.Spec.Template.Spec.Containers[0].Env).To(ContainElement(corev1.EnvVar{
+				Name:  "PORTPULSE_UPSTREAM_URL",
+				Value: "http://backend.default.svc.cluster.local:9000",
+			}))
 
 			var svc corev1.Service
 			Expect(k8sClient.Get(ctx, typeNamespacedName, &svc)).To(Succeed())

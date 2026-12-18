@@ -55,6 +55,8 @@ var _ = Describe("PortPulseGateway Webhook", func() {
 			Expect(obj.Spec.Image).To(Equal("portpulse:v1"))
 			Expect(obj.Spec.Port).To(Equal(int32(8080)))
 			Expect(obj.Spec.Replicas).To(Equal(int32(1)))
+			Expect(obj.Spec.UpstreamURL).To(Equal("http://web.default.svc.cluster.local:80"))
+
 		})
 		// })
 	})
@@ -75,18 +77,17 @@ var _ = Describe("PortPulseGateway Webhook", func() {
 		})
 
 		It("Should admit valid spec on creation", func() {
-			obj.Spec = gatewayv1alpha1.PortPulseGatewaySpec{Replicas: 2, Port: 8080, RateLimitRPS: 20}
+			obj.Spec = gatewayv1alpha1.PortPulseGatewaySpec{Replicas: 2, Port: 8080, RateLimitRPS: 20, UpstreamURL: "http://web.default.svc.cluster.local:80"}
 			_, err := validator.ValidateCreate(ctx, obj)
 			Expect(err).NotTo(HaveOccurred())
 		})
 
 		It("Should deny changing port on update", func() {
 			oldObj.Spec = gatewayv1alpha1.PortPulseGatewaySpec{Replicas: 1, Port: 8080, RateLimitRPS: 20}
-			obj.Spec = gatewayv1alpha1.PortPulseGatewaySpec{Replicas: 1, Port: 9090, RateLimitRPS: 20}
+			obj.Spec = gatewayv1alpha1.PortPulseGatewaySpec{Replicas: 1, Port: 9090, RateLimitRPS: 20, UpstreamURL: "not-a-url"}
 			_, err := validator.ValidateUpdate(ctx, oldObj, obj)
 			Expect(err).To(HaveOccurred())
 		})
 
 	})
-
 })
