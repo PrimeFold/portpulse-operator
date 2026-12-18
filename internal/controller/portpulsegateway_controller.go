@@ -71,20 +71,10 @@ type PortPulseGatewayReconciler struct {
 // +kubebuilder:rbac:groups=gateway.primefold.dev,resources=portpulsegateways,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups=gateway.primefold.dev,resources=portpulsegateways/status,verbs=get;update;patch
 // +kubebuilder:rbac:groups=gateway.primefold.dev,resources=portpulsegateways/finalizers,verbs=update
-
-// Reconcile is part of the main kubernetes reconciliation loop which aims to
-// move the current state of the cluster closer to the desired state.
-// TODO(user): Modify the Reconcile function to compare the state specified by
-// the PortPulseGateway object against the actual cluster state, and then
-// perform operations to make the cluster state reflect the state specified by
-// the user.
-//
-// For more details, check Reconcile and its Result here:
-// - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.25.0/pkg/reconcile
-
 // +kubebuilder:rbac:groups=apps,resources=deployments,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups="",resources=services,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups="",resources=events,verbs=create;patch
+
 func (r *PortPulseGatewayReconciler) Reconcile(ctx context.Context, req ctrl.Request) (res ctrl.Result, err error) {
 	log := logf.FromContext(ctx)
 
@@ -148,7 +138,7 @@ func (r *PortPulseGatewayReconciler) Reconcile(ctx context.Context, req ctrl.Req
 			Env: []corev1.EnvVar{
 				{Name: "PORTPULSE_RATE_LIMIT_RPS", Value: strconv.Itoa(int(gw.Spec.RateLimitRPS))},
 				{Name: "PORTPULSE_PORT", Value: strconv.Itoa(int(gw.Spec.Port))},
-				{Name: "PORTPULSE_UPSTREAM_URL", Value: "http://web.default.svc.cluster.local:80"},
+				{Name: "PORTPULSE_UPSTREAM_URL", Value: gw.Spec.UpstreamURL},
 			},
 		}}
 		return ctrl.SetControllerReference(&gw, &deployment, r.Scheme)
